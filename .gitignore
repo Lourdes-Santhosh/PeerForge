@@ -1,0 +1,170 @@
+# =============================================================================
+# PeerForge – root .gitignore
+#
+# Scope: covers Rust (backend + desktop sidecar), Node/React (frontend),
+#        Tauri (desktop shell), and common editor/OS artifacts.
+#
+# Keep this file at the repository root so the rules apply uniformly to all
+# sub-projects in the mono-repo.  Per-project .gitignore files may be added
+# in later roadmap steps if highly specific exclusions are needed.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# Rust
+# -----------------------------------------------------------------------------
+
+# Cargo build output (covers all workspace crates including backend & desktop)
+target/
+
+# Cargo lock file for libraries – committed only for binaries/applications.
+# PeerForge produces both library crates and a binary; the root Cargo.lock
+# (once introduced in Step 2) should be committed.  Do NOT ignore Cargo.lock
+# here – leave that decision to each crate owner.  If a crate's Cargo.lock
+# should be ignored, add a targeted rule in that crate's own .gitignore.
+
+# Incremental build artifacts (generated inside target/, already covered, but
+# called out explicitly for clarity)
+# target/incremental/  <- already matched by target/ above
+
+# cargo-tarpaulin code-coverage output
+tarpaulin-report.html
+tarpaulin-report.json
+
+# Rust profiling / flamegraph output
+perf.data
+perf.data.old
+flamegraph.svg
+
+# LLVM source-based coverage artifacts
+*.profraw
+*.profdata
+
+
+# -----------------------------------------------------------------------------
+# Node / React (frontend/)
+# -----------------------------------------------------------------------------
+
+# Dependency directory
+node_modules/
+
+# Vite production build output
+dist/
+
+# Vite / CRA legacy build output (kept for safety)
+build/
+
+# Vite cache and temporary files
+.vite/
+*.local
+
+# npm / yarn / pnpm debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Optional: ignore yarn.lock / pnpm-lock.yaml if the project standardises on
+# npm (npm's package-lock.json is intentionally committed).
+# Uncomment the relevant line once the package manager is decided in the
+# frontend scaffold step.
+# TODO (frontend scaffold step): uncomment the appropriate lock-file line.
+# yarn.lock
+# pnpm-lock.yaml
+
+# TypeScript build info (incremental compilation cache)
+*.tsbuildinfo
+
+# Storybook build output (if adopted in a future step)
+storybook-static/
+
+# Test coverage output
+coverage/
+
+
+# -----------------------------------------------------------------------------
+# Tauri (desktop/)
+# -----------------------------------------------------------------------------
+
+# Tauri's own Rust build output lives under desktop/src-tauri/target/
+# The top-level `target/` rule above catches most cases, but be explicit:
+desktop/src-tauri/target/
+
+# Tauri bundler output (installers, AppImages, .dmg, .msi, etc.)
+desktop/src-tauri/target/release/bundle/
+
+# Tauri WiX / NSIS temp files
+*.wixobj
+*.wixpdb
+
+# Tauri update artifacts (generated manifests, signatures)
+# TODO (Tauri init step): refine once the updater configuration is known.
+latest.json
+
+
+# -----------------------------------------------------------------------------
+# Editor & IDE
+# -----------------------------------------------------------------------------
+
+# JetBrains IDEs (RustRover, IntelliJ IDEA, CLion, WebStorm, etc.)
+.idea/
+
+# Visual Studio Code – ignore only per-user/machine settings, not shared config.
+# Shared launch.json, tasks.json, and extensions.json SHOULD be committed.
+.vscode/settings.json
+.vscode/*.code-workspace
+
+# Vim / Neovim swap and session files
+*.swp
+*.swo
+Session.vim
+.netrwhist
+
+# Emacs backup and lock files
+*~
+\#*\#
+.\#*
+
+
+# -----------------------------------------------------------------------------
+# Operating System
+# -----------------------------------------------------------------------------
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.Trash-*
+
+
+# -----------------------------------------------------------------------------
+# Miscellaneous
+# -----------------------------------------------------------------------------
+
+# dotenv environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.bak
+*.orig
+
+# Log files (generic)
+*.log
+
+# TODO (Step 5 – CI/CD): add any CI-generated artifact directories once the
+# pipeline configuration is established (e.g., coverage/ reports, dist/
+# archives uploaded as GitHub Actions artifacts).

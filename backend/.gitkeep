@@ -1,0 +1,2 @@
+# This file exists only to allow Git to track this otherwise-empty directory.
+# TODO (Step 2): Bootstrap the Rust workspace with engine, app, infrastructure, and API crates.
